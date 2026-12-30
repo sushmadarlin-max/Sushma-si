@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user settings and profile metadata synced across devices",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "displayName": { "type": "string", "description": "User display name (1-100 chars)" },
+        "email": { "type": "string", "description": "Optional user email address" },
+        "preferredLanguage": { "type": "string", "enum": ["hi", "en", "hinglish"], "description": "Primary assistant language" },
+        "speechSpeed": { "type": "number", "description": "TTS speech rate between 0.5 and 2.0" },
+        "speechVolume": { "type": "number", "description": "TTS speech volume between 0.0 and 1.0" },
+        "memoryEnabled": { "type": "boolean", "description": "Whether assistant memory context is active" },
+        "notificationsEnabled": { "type": "boolean", "description": "Whether reminder notifications are enabled" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "speechSpeed", "speechVolume", "memoryEnabled", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "User personal note synced with offline Room cache",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "title": { "type": "string", "description": "Note title (1-200 chars)" },
+        "content": { "type": "string", "description": "Note body text (0-10000 chars)" },
+        "category": { "type": "string", "enum": ["PERSONAL", "WORK", "STUDY", "IDEA", "TODO"], "description": "Note category" },
+        "pinned": { "type": "boolean", "description": "Whether the note is pinned" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "title", "content", "category", "pinned", "createdAt", "updatedAt"]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "User scheduled reminder synced with local AlarmManager",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "title": { "type": "string", "description": "Reminder title (1-200 chars)" },
+        "description": { "type": "string", "description": "Reminder details (0-1000 chars)" },
+        "dueAtMillis": { "type": "integer", "description": "Epoch milliseconds for reminder trigger" },
+        "completed": { "type": "boolean", "description": "Whether the reminder is done" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"], "description": "Reminder priority level" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "title", "description", "dueAtMillis", "completed", "priority", "createdAt", "updatedAt"]
+    },
+    "ChatHistoryItem": {
+      "title": "Chat History Item",
+      "description": "Single conversation turn saved for history and memory context",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "sessionId": { "type": "string", "description": "Conversation session identifier" },
+        "role": { "type": "string", "enum": ["USER", "MODEL"], "description": "Message speaker role" },
+        "content": { "type": "string", "description": "Message text content (1-20000 chars)" },
+        "module": { "type": "string", "enum": ["CHAT", "VOICE", "VISION", "WRITING", "CODING", "TRANSLATE", "STUDY", "SEARCH", "DOCS", "APP_BUILDER"], "description": "AI module that created this message" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "sessionId", "role", "content", "module", "createdAt", "updatedAt"]
+    },
+    "MemoryEntry": {
+      "title": "Memory Entry",
+      "description": "User-controlled persistent AI memory fact",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "key": { "type": "string", "description": "Memory topic key (1-100 chars)" },
+        "value": { "type": "string", "description": "Remembered preference or fact (1-1000 chars)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "key", "value", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and assistant preferences"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "User-owned personal notes"
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/Reminder" },
+      "description": "User-owned reminders"
+    },
+    "/users/{userId}/history/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatHistoryItem" },
+      "description": "User-owned AI conversation history"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryEntry" },
+      "description": "User-controlled persistent AI memory facts"
+    }
+  }
+}

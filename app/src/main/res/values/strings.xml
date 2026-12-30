@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Sushma AI</string>
+    <string name="brand_title">SUSHMA AI</string>
+    <string name="brand_tagline">Your Intelligent Personal AI Assistant</string>
+    <string name="brand_tagline_hi">आपकी स्मार्ट पर्सनल एआई असिस्टेंट</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="welcome_greeting">नमस्ते! मैं SUSHMA AI हूँ। बताइए, आज मैं आपकी क्या मदद कर सकती हूँ?</string>
+    <string name="ask_placeholder">SUSHMA AI से पूछें या टाइप करें...</string>
+    <string name="offline_banner">Offline Mode • Saved notes, history &amp; local reminders active</string>
+</resources>
